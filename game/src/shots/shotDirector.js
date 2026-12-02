@@ -137,8 +137,8 @@ function stageStart(race, camera) {
 /** The last lap: three cars abreast into the Hook, Surge lit, sparks off the barrier. */
 function stageLate(race, camera) {
   const track = race.track;
-  // The quickest proper corner on the lap, where three cars can still run side by side.
-  const sweep = track.corners.reduce((fast, corner) => (corner.speed > fast.speed ? corner : fast), track.corners[0]);
+  // A medium-speed corner with kerbs on both sides, where three cars still fit abreast.
+  const sweep = track.corners.reduce((best, corner) => (Math.abs(corner.speed - 26) < Math.abs(best.speed - 26) ? corner : best), track.corners[0]);
   advance(race, camera, 4.0);
   const order = [race.player, ...race.entrants.filter((e) => !e.isPlayer)];
   const lane = [-0.6, 4.4, -5.4, 1.8, 6.2, -6.4];
@@ -203,8 +203,8 @@ function stageEnd(race, camera) {
 const RECIPES = {
   cover: { track: 'vantor-bay', car: 'kestrel', stage: stageCover },
   start: { track: 'vantor-bay', car: 'kestrel', stage: stageStart },
-  late: { track: 'vantor-bay', car: 'kestrel', stage: stageLate },
-  mid: { track: 'vantor-bay', car: 'kestrel', stage: stageLate },
+  late: { track: 'hollowpine-rise', car: 'brindle', stage: stageLate },
+  mid: { track: 'saltspire-flats', car: 'marlin', stage: stageLate },
   end: { track: 'vantor-bay', car: 'kestrel', stage: stageEnd },
 };
 

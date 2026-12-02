@@ -121,7 +121,7 @@ function paintCarCard(ctx, entry, rect, selected, hovered) {
     ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
     ctx.restore();
   }
-  paintCarPortrait(ctx, entry, rect.x + rect.width / 2, rect.y + 48, 13.5, -Math.PI / 2);
+  paintCarPortrait(ctx, entry, rect.x + rect.width / 2, rect.y + 50, 17, -Math.PI / 2);
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
   ctx.font = dataFont(15, 700);
@@ -151,9 +151,14 @@ function paintCarSpecs(ctx, entry) {
     tracking: 1.6,
     fill: withAlpha(entry.livery.body, 0.95),
   });
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x + 16, y + 74, width - 190, 26);
+  ctx.clip();
   ctx.font = textFont(15, 500);
   ctx.fillStyle = 'rgba(206, 222, 244, 0.9)';
   ctx.fillText(entry.blurb, x + 22, y + 92);
+  ctx.restore();
   const bars = specBars(entry);
   bars.forEach((bar, i) => {
     const barY = y + 110 + i * 17;
@@ -171,20 +176,20 @@ function paintTrackCard(ctx, track, rect, selected, hovered) {
     fill: selected ? 'rgba(18, 36, 52, 0.92)' : hovered ? 'rgba(12, 20, 32, 0.9)' : 'rgba(8, 12, 20, 0.78)',
     stroke: selected ? '#35e0ff' : 'rgba(132, 164, 208, 0.3)',
   });
-  paintTrackPreview(ctx, track, rect.x + 8, rect.y + 8, 92, rect.height - 16, { ribbon: 3.4 });
+  paintTrackPreview(ctx, track, rect.x + 8, rect.y + 6, 112, rect.height - 12, { ribbon: 4.4 });
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
   ctx.font = displayFont(24);
   ctx.fillStyle = selected ? '#ffffff' : '#cfdcee';
-  ctx.fillText(track.name.toUpperCase(), rect.x + 112, rect.y + 34);
+  ctx.fillText(track.name.toUpperCase(), rect.x + 132, rect.y + 34);
   ctx.font = textFont(13, 700);
-  drawTracked(ctx, `${(track.length / 1000).toFixed(2)} KM · ${track.corners.length} CORNERS · ${track.laps} LAPS`, rect.x + 112, rect.y + 54, {
+  drawTracked(ctx, `${(track.length / 1000).toFixed(2)} KM · ${track.corners.length} CORNERS · ${track.laps} LAPS`, rect.x + 132, rect.y + 54, {
     tracking: 1.5,
     fill: selected ? '#35e0ff' : 'rgba(159, 180, 204, 0.95)',
   });
   ctx.font = textFont(14, 500);
   ctx.fillStyle = 'rgba(198, 216, 240, 0.85)';
-  ctx.fillText(track.locale, rect.x + 112, rect.y + 76);
+  ctx.fillText(track.locale, rect.x + 132, rect.y + 76);
 }
 
 /** The RACE button and the control legend. */

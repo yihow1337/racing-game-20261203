@@ -7,7 +7,7 @@ import { createRandom } from '../util/seededRandom.js';
 import { DATA_FACE, withAlpha } from './typeFaces.js';
 import { inView } from './raceCamera.js';
 
-const PROP_STEP = 15;
+const PROP_STEP = 10;
 const BANNER_WORDS = ['ION COAST', 'ARCWING', 'TIDEWRIGHT', 'SURGE LINE', 'NULLSPIRE', 'SALTCROSS', 'KOPPER HOLLOW'];
 
 /** Lays out one circuit's scenery. Nothing here depends on the camera. */
@@ -27,8 +27,8 @@ export function createSceneDressing(track, seed = 7) {
   for (let s = 0; s < track.length; s += PROP_STEP) {
     const kinds = track.theme.scenery;
     for (const side of [-1, 1]) {
-      if (rng.chance(0.34)) continue;
-      const lateral = side * (track.sampleAt(s).hw + rng.range(12, 34));
+      if (rng.chance(0.28)) continue;
+      const lateral = side * (track.sampleAt(s).hw + rng.range(12, 42));
       const place = track.pointAt(s, lateral);
       const where = track.locate(place.x, place.y, 0);
       if (Math.abs(where.lateral) < where.halfWidth + 10) continue;
@@ -122,11 +122,11 @@ const PROP_RADIUS = { tyrewall: 2.6, pine: 2.8, palm: 2.4, mast: 2.0, banner: 5.
 function paintPropShadow(ctx, dressing, prop) {
   const radius = (PROP_RADIUS[prop.kind] ?? 2) * (prop.scale ?? 1);
   ctx.save();
-  ctx.translate(Math.cos(dressing.sun) * 2.4, Math.sin(dressing.sun) * 2.4);
-  ctx.globalAlpha = 0.32;
+  ctx.translate(Math.cos(dressing.sun) * 2.8, Math.sin(dressing.sun) * 2.8);
+  ctx.globalAlpha = 0.22;
   ctx.fillStyle = '#05070b';
   ctx.beginPath();
-  ctx.ellipse(0, 0, radius * 1.1, radius * 0.78, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, radius * 0.8, radius * 0.52, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
