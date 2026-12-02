@@ -1,0 +1,51 @@
+/* APEX SURGE page shell: the game is one canvas, letterboxed in the window at 16:9.
+   Every pixel of the game is drawn by canvas 2D, so this sheet only frames it. */
+
+:root {
+  --void: #05070c;
+  --haze: #0d1220;
+  --surge: #35e0ff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--void);
+  color: #dfe7f5;
+  font-family: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 700px at 50% 42%, #121a2b 0%, #080b13 62%, #05070c 100%);
+}
+
+#track-view {
+  width: min(100vw, 177.78vh);
+  height: min(56.25vw, 100vh);
+  display: block;
+  background: #0a0e18;
+  box-shadow: 0 0 0 1px #1b2537, 0 24px 80px -20px rgba(53, 224, 255, 0.28);
+  cursor: crosshair;
+  image-rendering: auto;
+}
+
+.no-script {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 26px;
+  border: 1px solid #27354c;
+  border-radius: 10px;
+  background: var(--haze);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}

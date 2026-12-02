@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&seed=7" },
+  { "name": "2-lights-out.jpg", "query": "?shot=start&seed=7" },
+  { "name": "3-final-lap.jpg", "query": "?shot=late&seed=7" },
+  { "name": "4-result.jpg", "query": "?shot=end&seed=7" }
+]
